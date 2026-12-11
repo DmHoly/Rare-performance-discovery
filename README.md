@@ -62,3 +62,12 @@ Pass a numeric target, explicit numeric predictors, and the column defining inde
 ## Status
 
 Research prototype, not a production or causal inference system. The model is not RCWA or calibrated microLED physics. Bootstrap intervals are exploratory and pointwise, especially with few groups. The importance-sampling guarantee is for absolute error under the specified simulator law only, not for retrospective experimental data or relative error. No proprietary data are included. Full industrial validation, measurement uncertainty, spatial effects, multiplicity control and prospective DOE remain open. No license has been selected yet.
+
+## Hero-guided wafer split optimizer notebook
+
+[Open the Jupyter playground](notebooks/hero_split_playground.ipynb). One recipe per wafer, spatially non-uniform local material states, sparse/noncolocated/missing metrology, ABC microLED model, uncertainty-aware within-wafer hero ranking, recipe-to-material mapping, and equal-budget sequential DOE against wafer-level GP optimization. Oracle maps are used only for evaluation. Includes repeated seeds and sparse-metrology ablation. To run locally:
+
+```bash
+pip install -r requirements-notebook.txt
+jupyter lab notebooks/hero_split_playground.ipynb
+```
