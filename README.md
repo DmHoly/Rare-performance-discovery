@@ -1,23 +1,64 @@
 # Rare Performance Discovery (RPD)
 
-Discover interpretable, reproducible signatures of exceptional performance in experimental device populations.
+An experimental framework for discovering interpretable, reproducible signatures of exceptional device performance.
 
-## Run
+**Goal:** move from rare outcomes to candidate physical mechanisms and targeted experiments, rather than discarding outliers.
+
+## Quick start
 
 ```bash
 python -m venv .venv
-# activate the environment
+# Activate .venv (source .venv/bin/activate on Linux/macOS)
 pip install -r requirements.txt
-python rpd.py
 python -m pytest -q
+python run_benchmark.py
+streamlit run app.py
 ```
 
-## Benchmark
+## Features
 
-30,000 synthetic devices, 30 wafers. Two artificially planted performance mechanisms: high diameter with low density, and low active thickness with high voltage. The numeric values and units are illustrative, not calibrated device physics; the `radius` feature is a synthetic nuisance covariate, not a physical radial coordinate. The truth columns are excluded from rule search. The first 20 wafers are used for discovery and the last 10 for validation. The 99th percentile threshold is determined only on discovery wafers and frozen. Candidate rules combine up to two quantile-based predicates and are ranked by weighted relative accuracy (WRAcc). Near duplicates are filtered by Jaccard similarity on training masks only. The validation report gives coverage, event count, event rate, lift, recall and WRAcc. Rules may overlap.
+| Stage | Implementation |
+|---|---|
+| 0.1 | Synthetic planted mechanisms, interpretable two-predicate baseline |
+| 0.2 | Group-disjoint discovery/validation, frozen thresholds, cluster bootstrap, within-group enrichment |
+| 0.3 | Beam search over up to four predictors; high or low performance tails |
+| 0.4 | Analytical thin-film optics benchmark with fabrication variability |
+| 0.5 | Defensive Gaussian-mixture importance sampling, separate pilot, bounded-weight absolute error certificate |
+| 1.0 prototype | Streamlit playground, synthetic/optical/CSV inputs, downloadable validation reports |
 
-## Limitations and next steps
+See [scientific methodology](docs/methodology.md) for estimands, assumptions and limitations.
 
-This is a proof of concept, not a validated physical model. Holdout results are descriptive: no uncertainty intervals or significance claims are made. Rule search is limited to pairs of simple predicates. Next: repeat across random seeds and mechanisms (including null, confounding, and multimodal cases); grouped bootstrap intervals and external replication; adjustment for wafer/lot/position with cross-fitted residuals or stratification; continuous-target comparisons; separate controllable process variables and diagnostic measurements; optional simulator-based adaptive importance sampling. A causal conclusion requires targeted DOE and independent measurement.
+## Python API
 
-For real datasets, replace the synthetic generator with a table with device ID, split, wafer/lot, target and covariates, and reserve independent groups before discovery. Set thresholds from engineering specifications or discovery data. Never use target-derived features as predictors.
+```python
+from rpd import synthetic, FEATURES
+from discovery import analyze
+
+result = analyze(synthetic(), FEATURES, "eqe", "wafer",
+                 quantile=.99, depth=3)
+print(result["report"])
+```
+
+Pass a numeric target, explicit numeric predictors, and the column defining independent experimental groups. For low performance use direction="low"; use threshold=... to freeze an engineering specification instead of a training quantile. Reserve an independent campaign for final confirmation.
+
+## Reproducible benchmarks
+
+- `python rpd.py`: original synthetic baseline (historical output in benchmark.txt; rerun to reproduce current environment).
+- `python run_benchmark.py`: three seeds for planted, null, confounded and optical scenarios.
+- `python adaptive.py`: nominal Monte Carlo vs adaptive importance sampling for an optical loss event.
+- `python -m pytest -q`: baseline and extension regression tests.
+
+## Project structure
+
+- rpd.py — original generator and rule baseline.
+- discovery.py — general grouped discovery and validation.
+- optics.py — lossless normal-incidence single-film model.
+- adaptive.py — Gaussian-mixture importance sampling.
+- run_benchmark.py — repeated scenarios.
+- app.py — local interactive playground.
+- docs/methodology.md — scientific protocol and caveats.
+- test_rpd.py, test_extended.py — automated tests.
+
+## Status
+
+Research prototype, not a production or causal inference system. The model is not RCWA or calibrated microLED physics. Bootstrap intervals are exploratory and pointwise, especially with few groups. The importance-sampling guarantee is for absolute error under the specified simulator law only, not for retrospective experimental data or relative error. No proprietary data are included. Full industrial validation, measurement uncertainty, spatial effects, multiplicity control and prospective DOE remain open. No license has been selected yet.
