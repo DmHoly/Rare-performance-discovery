@@ -57,6 +57,6 @@ if st.button("Discover and validate"):
 if mode=="Optical thin film":
     st.divider()
     st.subheader("Simulator-only adaptive importance sampling")
-    st.caption("Nominal Gaussian manufacturing law; event T < 0.8; independent pilot and evaluation samples.")
+    st.caption("Nominal Gaussian manufacturing law; event T < 0.85; independent pilot and evaluation samples.")
     if st.button("Compare Monte Carlo and importance sampling"):
         st.json(adaptive_is())
