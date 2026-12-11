@@ -193,7 +193,7 @@ def fit_map(wafers):
         reliability[j]=max(0.,min(1.,gain))
     return coef,scales,reliability
 
-def hero_inverse(wafers,candidates,max_step=1.6):
+def hero_inverse(wafers,candidates,max_step=1.6,query_wafers=None):
     """Candidate-level evidence and per-hero diagnostic, using no oracle.
     Inverse residual is relative to same-wafer controls. Candidate set is
     explicitly interpolated in the convex hull of initial measured recipes.
@@ -202,7 +202,7 @@ def hero_inverse(wafers,candidates,max_step=1.6):
     votes=[]; records=[]
     # Avoid counting densely sampled IV as independent evidence.
     weights0=np.r_[np.full(NIV,1/NIV),.5,.5]*rel
-    for wi,w in enumerate(wafers):
+    for wi,w in enumerate(wafers if query_wafers is None else query_wafers):
         h,c=heroes(w)
         if not h.any() or not c.any(): continue
         feat=signatures(w)
