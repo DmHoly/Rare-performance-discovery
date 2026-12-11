@@ -1,4 +1,4 @@
-numpy
-pandas
-pytest
-
+numpy>=1.24,<3
+pandas>=2.0,<3
+pytest>=7,<10
+streamlit>=1.35,<2
