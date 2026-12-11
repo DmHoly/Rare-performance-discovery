@@ -65,7 +65,11 @@ Research prototype, not a production or causal inference system. The model is no
 
 ## Hero-guided wafer split optimizer notebook
 
-[Open the Jupyter playground](notebooks/hero_split_playground.ipynb). One recipe per wafer, spatially non-uniform local material states, sparse/noncolocated/missing metrology, ABC microLED model, uncertainty-aware within-wafer hero ranking, recipe-to-material mapping, and equal-budget sequential DOE against wafer-level GP optimization. Oracle maps are used only for evaluation. Includes repeated seeds and sparse-metrology ablation. To run locally:
+[Open the Jupyter playground](notebooks/hero_split_playground.ipynb). One fixed recipe per wafer, spatially non-uniform material states, sparse/noncolocated/missing metrology, ABC microLED model, uncertainty-aware within-wafer hero ranking, recipe-to-material mapping, and targeted metrology planning.
+
+The hard benchmark explicitly separates inter-recipe effects from independent wafer-to-wafer repeatability. A simulator-only calibration uses 16 recipes × 24 wafers to visualize overlapping wafer-average EQE distributions. Five optimizers compete: random search, quadratic response surface, GP expected improvement, GP upper confidence bound, and hero-guided BO-UCB. Each gets the same 24-wafer initial DOE, 12 additional optimization wafers and 12 independent confirmation wafers. Four campaign seeds and two metrology regimes are evaluated. Oracle maps are used only for evaluation; no industrial data are included. Results are exploratory, not proof of superiority.
+
+To run locally:
 
 ```bash
 pip install -r requirements-notebook.txt
