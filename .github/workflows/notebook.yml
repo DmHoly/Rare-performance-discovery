@@ -1,0 +1,21 @@
+name: Hero split notebook
+on: [push, workflow_dispatch]
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-notebook.txt
+      - run: jupyter nbconvert --to notebook --execute notebooks/hero_split_playground.ipynb --output hero_split_executed.ipynb --ExecutePreprocessor.timeout=300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: executed-hero-playground
+          path: notebooks/hero_split_executed.ipynb
