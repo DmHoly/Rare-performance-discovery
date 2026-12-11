@@ -22,5 +22,5 @@ def optical_population(seed=42,groups=30,per_group=1000):
         "thickness_nm":450/(4*np.sqrt(2.4))*np.exp(.18*z[:,1]),
         "noise":rng.normal(size=n),"wafer":group,"transmission":transmission(z)})
 
-def loss_event(z,threshold=.80):
+def loss_event(z,threshold=.85):
     return transmission(z)<threshold
