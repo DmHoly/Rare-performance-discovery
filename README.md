@@ -75,3 +75,7 @@ To run locally:
 pip install -r requirements-notebook.txt
 jupyter lab notebooks/hero_split_playground.ipynb
 ```
+
+### Second-generation RPD
+
+The executed first benchmark found a near-zero mean improvement over BO-UCB with 15 metrology sites (+0.015 EQE percentage points) and a loss with five sites (-0.521 points), across four campaigns. The notebook retains these negative/neutral results. Section 7 adds recipe-blocked cross-validation of the physical trend, a fallback to standard BO-UCB when predictive benefit is insufficient, and an all-device spatial model as an information-matched comparator. Seven methods are evaluated on eight fresh campaign seeds under both metrology regimes. The gate is heuristic; the small number of campaigns and simplified device physics do not justify industrial performance claims.
