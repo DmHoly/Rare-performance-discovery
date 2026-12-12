@@ -99,3 +99,8 @@ pip install -r requirements-notebook.txt pytest
 python -m pytest -q tests_v4.py
 jupyter lab notebooks/hero_hybrid_v4.ipynb
 ```
+
+
+### V5 — Generic synthetic RPD and experimental efficiency
+
+[Scientific protocol, results and reproducibility instructions](docs/v5_synthetic_benchmark.md). V5 removes the LED-specific physics: 24 recipe parameters, ten noisy physical metrics, 50 devices per wafer, and sparse noncolocated metrology. The benchmark compares direct and mediated gradients, RPD, GP-EI/UCB and a hybrid, diagnoses candidate quality vs exploration/selection, and studies step size and time-to-target. Across 40 paired synthetic campaigns with sparse metrology, step-0.5 RPD obtains a confirmed mean of 0.6500 versus 0.6243 for the matched direct gradient and 0.6441 for EI. The exploratory mean improvement threshold +0.02 is crossed at 39 vs 50 optimization wafers for RPD and EI. BO differences are statistically inconclusive; no industrial validation or universal superiority is claimed. Run the scripts linked in the protocol to regenerate raw results and plots.
