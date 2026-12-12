@@ -85,3 +85,17 @@ The executed first benchmark found a near-zero mean improvement over BO-UCB with
 [Open the new playground](notebooks/hero_inverse_v3.ipynb). The coupled electro-optical compact model (`led_inverse.py`) uses ABC recombination, area-normalized series/shunt resistances, effective idealities and a separate parasitic current branch. IQE is evaluated at fixed active current; injection efficiency is separate. One recipe per wafer, six recipe knobs, spatial local variations, independent wafer offsets, sparse noncolocated and missing metrology. Two rare mechanisms coexist: recipe-aligned physical perturbation and recipe-independent favorable defect fluctuation. No oracle labels are used by the optimizer.
 
 The inverse score tests compatibility between a hero's within-wafer IV/metrology signature and recipe interpolations in the initial DOE convex hull, downweights unreliable features using recipe-blocked prediction, and abstains if evidence is weak. It is not a calibrated probability or causal identification. Six optimizers compete at the same 36-wafer optimization budget, followed by 12 independent confirmation wafers; mechanism controls and held-out diagnostic labels are included. Run `python -m pytest -q tests_v3.py` after installing notebook dependencies plus pytest, and `jupyter lab notebooks/hero_inverse_v3.ipynb`. [CI](../../actions/workflows/inverse-v3.yml) exports the executed notebook and CSV results. All physics and process coefficients are synthetic; the notebook checks rather than assumes strong repeatability noise and mechanism separability.
+
+### V4 — Performance-informed hybrid recipe optimization
+
+[Open the V4 notebook](notebooks/hero_hybrid_v4.ipynb). The new module `hybrid_v4.py` learns peak EQE from five observable IV descriptors, comparing univariate, multivariate linear and quadratic models with recipe-blocked cross-validation, including within-wafer R². Peak EQE is calculated over a common terminal-current grid with constant extraction efficiency; the earlier intrinsic IQE model remains available in V3.
+
+The optimizer separately learns recipe-to-metric distributions from replicated wafer means and empirical local/wafer residuals. It retains multiple validated hero signatures instead of inventing coordinate-wise optima, searches convex mixtures of historical recipes, and scores whole-wafer proximity to the targets alongside predicted mean EQE. Optional sparse metrology is uncertainty-weighted. An exploratory predictive gate falls back to BO-UCB when evidence is insufficient. Neither oracle mechanism labels nor latent coefficients enter the optimizer.
+
+The notebook includes a prospective virtual hybrid split, overlapping wafer-mean boxplots, eight equal-budget optimizer baselines (including a metric-mediated comparator without the hero-target objective), sparse metrology ablations and hidden-mechanism controls. Four main campaign seeds and two ablation seeds are exploratory; no performance superiority is assumed. The forward model is linear and its distributional uncertainty approximate. Convex interpolation does not guarantee physically feasible process settings or causal reproduction of heroes.
+
+```bash
+pip install -r requirements-notebook.txt pytest
+python -m pytest -q tests_v4.py
+jupyter lab notebooks/hero_hybrid_v4.ipynb
+```
