@@ -4,6 +4,14 @@ An experimental framework for discovering interpretable, reproducible signatures
 
 **Goal:** move from rare outcomes to candidate physical mechanisms and targeted experiments, rather than discarding outliers.
 
+## V6 — What do exceptional devices add?
+
+[Results and reproduction](docs/v6.md) · [Frozen protocol](docs/v6_protocol.md) · [Raw campaigns](results/v6/campaigns.csv.gz)
+
+Nine policies compete on eight synthetic scenarios, with 32 paired seeds and a fixed 280-wafer budget. An independent simulator bank evaluates the recipe each optimizer actually selects. At split 20, the explicit hero term improves on its matched physical gradient by +0.00062 (95% CI −0.00762 to +0.00886), an inconclusive result. Bayesian optimization using predicted physical metrics has the highest observed mean at splits 20 and 50. These exploratory results require independent validation.
+
+![V6 performance trajectories and hero versus gradient effects](results/v6/overview.png)
+
 ## Quick start
 
 ```bash

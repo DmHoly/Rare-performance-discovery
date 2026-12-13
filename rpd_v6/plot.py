@@ -26,9 +26,9 @@ def plot(folder):
         "bo": "#637186",
         "gradient": "#2365ae",
         "hero": "#e16928",
-        "hero_repeat": "#038273",
+        "metric_bo": "#038273",
     }
-    names = ["BO", "Gradient", "Hero", "Hero + repeats"]
+    names = ["BO", "Gradient", "Hero", "Metric BO"]
     fig, (ax, bx) = plt.subplots(
         1, 2, figsize=(13.6, 5.6), gridspec_kw={"width_ratios": [1.25, 1]}
     )

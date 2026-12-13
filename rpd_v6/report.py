@@ -14,6 +14,7 @@ CELL = ["mechanism", "control", "noise"]
 KEY = ["seed", *CELL, "arm"]
 PAIRS = [(a, "bo") for a in ARMS if a != "bo"] + [
     ("hero", "gradient"),
+    ("metric_bo", "hero"),  # Post-run descriptive comparison
     ("hero", "shuffled"),
     ("hero", "uniform"),
     ("hero_repeat", "gradient_repeat"),
