@@ -104,3 +104,15 @@ jupyter lab notebooks/hero_hybrid_v4.ipynb
 ### V5 — Generic synthetic RPD and experimental efficiency
 
 [Scientific protocol, results and reproducibility instructions](docs/v5_synthetic_benchmark.md). V5 removes the LED-specific physics: 24 recipe parameters, ten noisy physical metrics, 50 devices per wafer, and sparse noncolocated metrology. The benchmark compares direct and mediated gradients, RPD, GP-EI/UCB and a hybrid, diagnoses candidate quality vs exploration/selection, and studies step size and time-to-target. Across 40 paired synthetic campaigns with sparse metrology, step-0.5 RPD obtains a confirmed mean of 0.6500 versus 0.6243 for the matched direct gradient and 0.6441 for EI. The exploratory mean improvement threshold +0.02 is crossed at 39 vs 50 optimization wafers for RPD and EI. BO differences are statistically inconclusive; no industrial validation or universal superiority is claimed. Run the scripts linked in the protocol to regenerate raw results and plots.
+
+
+### V5 extension — 50-split convergence and reference selection
+
+[Full research log, protocol, results and limitations](docs/v5_long_horizon_reference.md). [Reproduction script](benchmarks/rpd_reference.py) and [all 51 mean checkpoints](benchmarks/reference_trajectories.csv).
+
+32 paired synthetic campaigns (20 DOE splits + 50 optimization splits, four wafers per split). Recent-hero, differential, physical-gradient and active-metrology variants did not show a sustained advantage over Bayesian optimization. Selecting the RPD anchor by GP posterior mean reduces reference error, but its final advantage is inconclusive. A privileged independent 128-wafer oracle reference diagnostic reaches a 5% median gain at 8 versus 14 post-DOE splits and improves the final archive median by 0.00853 (paired pointwise 95% CI 0.00526–0.01180). This oracle is nondeployable; it identifies a research bottleneck, not operational superiority. RPD improves its oracle-selected anchor in only 18% of proposals, so proposal quality remains a separate problem.
+
+```bash
+pip install numpy scipy pandas
+python benchmarks/rpd_reference.py --seeds 32 --workers 4
+```
