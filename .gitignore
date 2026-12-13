@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .streamlit/secrets.toml
+/v6_run.csv.gz
+/v6_report/
