@@ -4,6 +4,14 @@ An experimental framework for discovering interpretable, reproducible signatures
 
 **Goal:** move from rare outcomes to candidate physical mechanisms and targeted experiments, rather than discarding outliers.
 
+## V7 — Can a recipe reproduce one exceptional device?
+
+[Findings and methods](docs/v7.md) · [Replay a split](notebooks/hero_inverse_v7.ipynb) · [Protocol](docs/v7_protocol.md) · [Results](results/v7/)
+
+V7 reconstructs one two-knob recipe from ten measured metrics and tests it in the fourth slot of Metric BO. Across 1,280 synthetic campaigns, the early difference versus Metric BO is −0.00182 (95% interval −0.00663 to +0.00299). Of 12,800 inversion proposals, 92.9% move closer to the target, but only 27.4% improve the anchor's median. A separate simulator intervention tests whether the target itself would be valuable if it were reachable.
+
+![V7 results](results/v7/overview.png)
+
 ## V6 — What do exceptional devices add?
 
 [Results and reproduction](docs/v6.md) · [Frozen protocol](docs/v6_protocol.md) · [Raw campaigns](results/v6/campaigns.csv.gz)
