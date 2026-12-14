@@ -5,3 +5,5 @@ __pycache__/
 .streamlit/secrets.toml
 /v6_run.csv.gz
 /v6_report/
+/v7_run.csv.gz*
+/v7_report/
