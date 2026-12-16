@@ -116,3 +116,11 @@ jupyter lab notebooks/hero_hybrid_v4.ipynb
 pip install numpy scipy pandas
 python benchmarks/rpd_reference.py --seeds 32 --workers 4
 ```
+
+
+## RPD V6 — GP response and interactive playground
+
+- [Illustrated V6 results (HTML)](docs/RPD_V6.html)
+- [Scientific protocol and limitations](docs/v6_gp_campaign.md)
+- [Interactive simulator / FastAPI](playground/README.md)
+- [Raw 32-campaign dataset](benchmarks/rpd_gp_campaign_final.csv)
