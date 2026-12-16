@@ -190,3 +190,6 @@ def export(sid:str):
         for name,arm in (("interactive",s.main),("BO",s.bo)):
             for i,a in enumerate(arm.history): w.writerow([i,name,a["median"],a["p98"],a["measured"],a["measured_p98"]])
         return Response(out.getvalue(),media_type="text/csv",headers={"Content-Disposition":"attachment; filename=rpd_session_"+sid[:8]+".csv"})
+
+# Register the explicit, staged R&D lab on the existing FastAPI server.
+from . import lab  # noqa: E402,F401
