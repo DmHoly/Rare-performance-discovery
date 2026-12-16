@@ -16,3 +16,9 @@ Le gain de 3 splits (12 wafers) représente 21,4 % de splits post-DOE en moins, 
 
 ## Reproduire
 Depuis benchmarks : `python rpd_gp_campaign.py --start 200 --seeds 32 --steps 50 --workers 4 --out rpd_gp_campaign_final.csv` (numpy, scipy, pandas, scikit-learn). Le CSV archivé contient 1 632 lignes. Les trois scripts importés sont archivés avec le code. Voir [présentation V6](RPD_V6.html), [trajectoires](../benchmarks/rpd_gp_trajectories.csv), [données par campagne](../benchmarks/rpd_gp_campaign_final.csv).
+
+## Cheminement des diagnostics
+- [Modèle recette → physique et RF](../benchmarks/rpd_model_diagnostic.csv) : régression linéaire plus précise que RF sur les déplacements locaux dans ce simulateur.
+- [Comparaison des processus gaussiens](../benchmarks/rpd_gp_diagnostic.csv) : GP Matérn et mixte proches du linéaire, sans le dépasser.
+- [Réponse physique → performance](../benchmarks/rpd_response_diagnostic.csv) : la régression à noyau Nyström améliore fortement le classement des propositions isolées par rapport à RF. L'évaluation de propositions isolées ne préjuge pas de la convergence d'une campagne complète.
+- Héros unique, filtrage physique et double RF : scripts exploratoires conservés dans benchmarks; aucun de ces essais n'avait démontré un avantage durable sur BO. L'ensemble des CSV historiques de ces trois variantes n'est pas inclus dans ce commit.

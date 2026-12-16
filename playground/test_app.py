@@ -16,6 +16,7 @@ class TestPlayground(unittest.TestCase):
             self.assertLessEqual(np.count_nonzero(np.abs(np.array(q["recipe"])-q["base"])>1e-8),2)
         bad=[q["recipe"] for q in pending["candidates"]]; bad[0]=[2.0]*24
         self.assertEqual(c.post(p+"/fabricate",json={"recipes":bad}).status_code,422)
+        self.assertEqual(c.post(p+"/fabricate",json={"recipes":[[0],[0,1]]}).status_code,422)
         self.assertEqual(c.get(p).json()["split"],0)
         r=c.post(p+"/fabricate",json={}); self.assertEqual(r.status_code,200,r.text)
         s=r.json(); self.assertEqual((s["split"],s["wafers"]),(1,84)); self.assertEqual(len(s["bo_history"]),2)

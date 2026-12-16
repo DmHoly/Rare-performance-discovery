@@ -31,3 +31,14 @@ Le code reproduit la règle de proposition V6 (ridge + Nyström RBF), avec la m�
 - GET /api/sessions/{id}/export : trajectoires CSV
 
 [Présentation V6](../docs/RPD_V6.html) · [Protocole](../docs/v6_gp_campaign.md)
+
+## Docker (optionnel)
+Depuis la racine du dépôt :
+
+```bash
+docker build -f playground/Dockerfile -t rpd-playground .
+docker run --rm -p 127.0.0.1:8000:8000 rpd-playground
+```
+
+## Tests locaux
+`python -m unittest playground.test_app` vérifie le cycle DOE → proposition → fabrication, la validation des recettes, l'inspection, l'export et l'égalité de deux BO initialisés identiquement.

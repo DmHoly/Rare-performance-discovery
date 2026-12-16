@@ -90,6 +90,7 @@ class Arm:
         ids=np.argsort(np.median(self.p,axis=1))[-5:]
         return int(min(ids,key=lambda i:(np.count_nonzero(abs(self.x[i]-q)>1e-8),np.linalg.norm(self.x[i]-q))))
     def append(self,recipes):
+        recipes=np.asarray(recipes,dtype=float)
         n=len(self.x)
         v,py,p,ids=map(np.stack,zip(*[sample_visual(self.w,r,self.seed*100000+1000+n+j) for j,r in enumerate(recipes)]))
         vals=np.array([self.w.confirm(r) for r in recipes])
@@ -124,6 +125,8 @@ class Session:
     def fabricate(self,edited):
         if not self.pending: raise HTTPException(409,"Prépare d'abord un split.")
         items=self.pending["candidates"]
+        if edited is not None and (len(edited)!=4 or any(len(r)!=D for r in edited)):
+            raise HTTPException(422,"4 recettes de 24 valeurs sont requises.")
         recipes=np.asarray(edited if edited is not None else [q["recipe"] for q in items],dtype=float)
         if recipes.shape!=(4,D) or not np.isfinite(recipes).all() or (abs(recipes)>1+1e-9).any():
             raise HTTPException(422,"4 recettes de 24 valeurs finies dans [-1,1] sont requises.")
