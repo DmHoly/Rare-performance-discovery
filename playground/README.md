@@ -1,6 +1,8 @@
 # RPD V6 Playground — laboratoire interactif
 
-Depuis la racine du dépôt (Python 3.11–3.13) :
+**Windows :** double-cliquer sur [launch.bat](../launch.bat) à la racine. Le navigateur ouvre directement le laboratoire `/lab`. Python 3.12 recommandé.
+
+Démarrage manuel depuis la racine du dépôt (Python 3.11–3.13) :
 
 ```bash
 python -m venv .venv
@@ -41,8 +43,9 @@ docker run --rm -p 127.0.0.1:8000:8000 rpd-playground
 ```
 
 ## Tests locaux
-`python -m unittest playground.test_app` vérifie le cycle DOE → proposition → fabrication, la validation des recettes, l'inspection, l'export et l'égalité de deux BO initialisés identiquement.
+Installer pytest via `python -m pip install pytest` dans l'environnement de test. Voir [tests/README.md](../tests/README.md).
+`python -m pytest -q tests/test_benchmark_playground.py` vérifie le cycle DOE → proposition → fabrication, la validation des recettes, l'inspection, l'export et l'égalité de deux BO initialisés identiquement.
 
 ## Mode jeu R&D : /lab
 
-Ouvrir http://127.0.0.1:8000/lab sur le même serveur. Choisir 0, 20 ou 80 wafers DOE, puis fabriquer, mesurer électriquement (50 devices), caractériser physiquement (10 devices ciblés × 10 métriques), entraîner explicitement et proposer 4 recettes RPD/BO/hybrides ou manuelles. Les mesures sont révélées à la demande, sans accès à la vérité du simulateur; elles sont reproductibles et une mesure répétée ne change pas la donnée. Les modèles sont invalidés par les nouvelles mesures. Les R²/RMSE proviennent d'une séparation par wafer, puis les modèles sont réentraînés sur toutes les données disponibles. Au moins 12 wafers électriques pour BO, 12 physiques pour RPD. Les courbes montrent les records observés, non confirmés. Ce mode libre utilise une variante interactive (GP scikit-learn à noyau fixe, classement RPD sur le modèle entraîné complet, diversification simple) et n'est pas le benchmark V6 archivé. Le mode historique reste accessible à /. Les sessions restent en mémoire, huit campagnes maximum; pas de persistance ni d'authentification. Tests : python -m unittest playground.test_lab.
+Ouvrir http://127.0.0.1:8000/lab sur le même serveur. Choisir 0, 20 ou 80 wafers DOE, puis fabriquer, mesurer électriquement (50 devices), caractériser physiquement (10 devices ciblés × 10 métriques), entraîner explicitement et proposer 4 recettes RPD/BO/hybrides ou manuelles. Les mesures sont révélées à la demande, sans accès à la vérité du simulateur; elles sont reproductibles et une mesure répétée ne change pas la donnée. Les modèles sont invalidés par les nouvelles mesures. Les R²/RMSE proviennent d'une séparation par wafer, puis les modèles sont réentraînés sur toutes les données disponibles. Au moins 12 wafers électriques pour BO, 12 physiques pour RPD. Les courbes montrent les records observés, non confirmés. Ce mode libre utilise une variante interactive (GP scikit-learn à noyau fixe, classement RPD sur le modèle entraîné complet, diversification simple) et n'est pas le benchmark V6 archivé. Le mode historique reste accessible à /. Les sessions restent en mémoire, huit campagnes maximum; pas de persistance ni d'authentification. Tests : python -m pytest -q tests/test_lab.py.

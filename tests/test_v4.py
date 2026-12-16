@@ -1,3 +1,5 @@
+import pytest
+pytestmark = pytest.mark.legacy
 import numpy as np
 from scipy.optimize import linprog
 from hybrid_v4 import (wafer, metrics, bank_design, performance_cv, evaluate,

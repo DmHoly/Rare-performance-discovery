@@ -1,5 +1,5 @@
 name: Hybrid recipe V4
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 jobs:
   hybrid:
     runs-on: ubuntu-latest
@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-notebook.txt pytest
-      - run: python -m pytest -q tests_v4.py
+      - run: python -m pytest -q -m legacy tests/test_v4.py
       - run: jupyter nbconvert --to notebook --execute notebooks/hero_hybrid_v4.ipynb --output hero_hybrid_v4_executed.ipynb --ExecutePreprocessor.timeout=900
       - uses: actions/upload-artifact@v4
         with:

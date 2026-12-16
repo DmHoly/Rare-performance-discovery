@@ -4,16 +4,21 @@ An experimental framework for discovering interpretable, reproducible signatures
 
 **Goal:** move from rare outcomes to candidate physical mechanisms and targeted experiments, rather than discarding outliers.
 
-## Quick start
+## Quick start — Experimental Lab
 
+**Windows:** double-click [launch.bat](launch.bat). It creates an isolated Python environment on first launch, installs the laboratory dependencies and opens the browser at http://127.0.0.1:8000/lab. Python 3.12 recommended. Close the console or press Ctrl+C to stop the server.
+
+**Linux / macOS:**
 ```bash
-python -m venv .venv
-# Activate .venv (source .venv/bin/activate on Linux/macOS)
-pip install -r requirements.txt
-python -m pytest -q
-python run_benchmark.py
-streamlit run app.py
+python -m venv .venv-lab
+source .venv-lab/bin/activate
+python -m pip install -r playground/requirements.txt
+python -m playground.launch
 ```
+
+[Lab documentation](playground/README.md) · [Tests](tests/README.md) · [Scientific V6 results](docs/RPD_V6.html)
+
+The original Streamlit prototype remains available through `streamlit run app.py` after installing `requirements.txt`.
 
 ## Features
 
@@ -57,7 +62,7 @@ Pass a numeric target, explicit numeric predictors, and the column defining inde
 - run_benchmark.py — repeated scenarios.
 - app.py — local interactive playground.
 - docs/methodology.md — scientific protocol and caveats.
-- test_rpd.py, test_extended.py — automated tests.
+- tests/ — automated tests, historical suites and opt-in long regression.
 
 ## Status
 
@@ -84,7 +89,7 @@ The executed first benchmark found a near-zero mean improvement over BO-UCB with
 
 [Open the new playground](notebooks/hero_inverse_v3.ipynb). The coupled electro-optical compact model (`led_inverse.py`) uses ABC recombination, area-normalized series/shunt resistances, effective idealities and a separate parasitic current branch. IQE is evaluated at fixed active current; injection efficiency is separate. One recipe per wafer, six recipe knobs, spatial local variations, independent wafer offsets, sparse noncolocated and missing metrology. Two rare mechanisms coexist: recipe-aligned physical perturbation and recipe-independent favorable defect fluctuation. No oracle labels are used by the optimizer.
 
-The inverse score tests compatibility between a hero's within-wafer IV/metrology signature and recipe interpolations in the initial DOE convex hull, downweights unreliable features using recipe-blocked prediction, and abstains if evidence is weak. It is not a calibrated probability or causal identification. Six optimizers compete at the same 36-wafer optimization budget, followed by 12 independent confirmation wafers; mechanism controls and held-out diagnostic labels are included. Run `python -m pytest -q tests_v3.py` after installing notebook dependencies plus pytest, and `jupyter lab notebooks/hero_inverse_v3.ipynb`. [CI](../../actions/workflows/inverse-v3.yml) exports the executed notebook and CSV results. All physics and process coefficients are synthetic; the notebook checks rather than assumes strong repeatability noise and mechanism separability.
+The inverse score tests compatibility between a hero's within-wafer IV/metrology signature and recipe interpolations in the initial DOE convex hull, downweights unreliable features using recipe-blocked prediction, and abstains if evidence is weak. It is not a calibrated probability or causal identification. Six optimizers compete at the same 36-wafer optimization budget, followed by 12 independent confirmation wafers; mechanism controls and held-out diagnostic labels are included. Run `python -m pytest -q -m legacy tests/test_v3.py` after installing notebook dependencies plus pytest, and `jupyter lab notebooks/hero_inverse_v3.ipynb`. [CI](../../actions/workflows/inverse-v3.yml) exports the executed notebook and CSV results. All physics and process coefficients are synthetic; the notebook checks rather than assumes strong repeatability noise and mechanism separability.
 
 ### V4 — Performance-informed hybrid recipe optimization
 
@@ -96,7 +101,7 @@ The notebook includes a prospective virtual hybrid split, overlapping wafer-mean
 
 ```bash
 pip install -r requirements-notebook.txt pytest
-python -m pytest -q tests_v4.py
+python -m pytest -q -m legacy tests/test_v4.py
 jupyter lab notebooks/hero_hybrid_v4.ipynb
 ```
 

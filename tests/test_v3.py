@@ -1,3 +1,5 @@
+import pytest
+pytestmark = pytest.mark.legacy
 import numpy as np
 from led_inverse import led, observe, design, heroes, hero_inverse, groups, campaign, JGRID
 

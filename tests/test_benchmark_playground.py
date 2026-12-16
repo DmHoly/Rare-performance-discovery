@@ -1,4 +1,5 @@
-"""Run: python -m unittest playground.test_app"""
+"""Regression tests for the benchmark playground."""
+import pytest
 import unittest
 import numpy as np
 from fastapi.testclient import TestClient
@@ -28,6 +29,7 @@ class TestPlayground(unittest.TestCase):
         self.assertEqual(c.post(p+"/propose",json={"method":"BO"}).status_code,200)
         r=c.post(p+"/fabricate",json={}); self.assertEqual(r.status_code,200,r.text)
         s=r.json(); self.assertEqual(s["history"],s["bo_history"])
+    @pytest.mark.slow
     def test_reproduce_archived_seed_200(self):
         from pathlib import Path
         import pandas as pd

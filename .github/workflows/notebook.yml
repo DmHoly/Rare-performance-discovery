@@ -1,5 +1,5 @@
 name: Hero split notebook
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 jobs:
   notebook:
     runs-on: ubuntu-latest
